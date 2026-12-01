@@ -1,14 +1,10 @@
 class Solution:
     def countBits(self, n: int) -> List[int]:
-        result = []
-        for i in range(n+1):
-            a = bin(i)[2:]
-            result.append(no_of_ones(a))
+        result = [0] * (n + 1)
+        for i in range(1, n + 1):
+            half = i // 2
+            if i % 2 == 1:
+                result[i] = result[half] + 1
+            else:
+                result[i] = result[half]
         return result
-
-def no_of_ones(n):
-    count = 0
-    for i in n:
-        if i == '1':
-            count += 1
-    return count
