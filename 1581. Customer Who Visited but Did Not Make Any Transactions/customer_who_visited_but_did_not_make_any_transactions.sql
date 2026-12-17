@@ -9,6 +9,6 @@ LEFT JOIN
 ON
     v.visit_id = t.visit_id
 WHERE
-    t.transaction_id is NULL
+    t.transaction_id IS NULL
 GROUP BY 
     v.customer_id;
